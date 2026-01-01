@@ -1,0 +1,6 @@
+services:
+  app:
+    build:
+      dockerfile: ./Dockerfile
+    ports:
+      - "1337:5000"

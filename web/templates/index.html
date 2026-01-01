@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Galactic Shuttle Booking</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #111827;
+            --accent: #22d3ee;
+            --accent-2: #60a5fa;
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            background: radial-gradient(1000px 400px at 10% 0%, #0b1220 20%, #0f172a 60%, #0a0f1c 100%),
+                        linear-gradient(120deg, #0f172a 0%, #0a0f1c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        }
+        .card {
+            width: 100%;
+            max-width: 720px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            overflow: hidden;
+        }
+        .header {
+            padding: 24px 24px 16px 24px;
+            background: linear-gradient(90deg, rgba(34,211,238,0.15), rgba(96,165,250,0.12));
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .title h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            color: var(--text);
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .content { padding: 24px; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .section { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }
+        .section h2 { margin: 0 0 8px; font-size: 16px; color: var(--muted); font-weight: 600; }
+        .muted { color: var(--muted); }
+        .counter {
+            display: flex; align-items: center; gap: 10px; margin-top: 8px;
+        }
+        .counter .bubble {
+            background: rgba(34,211,238,0.15);
+            border: 1px solid rgba(34,211,238,0.35);
+            color: var(--accent);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        label { display: block; margin-bottom: 10px; }
+        input[type="text"] {
+            width: 100%; padding: 10px 12px; border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.06);
+            color: var(--text);
+        }
+        .btn {
+            appearance: none; border: none; cursor: pointer;
+            padding: 10px 14px; border-radius: 10px; font-weight: 600;
+            color: #0b1220; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            box-shadow: 0 6px 16px rgba(34,211,238,0.25);
+        }
+        .btn.secondary { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid rgba(255,255,255,0.12); box-shadow: none; }
+        .stack { display: grid; gap: 8px; }
+        .messages { display: grid; gap: 8px; margin-top: 8px; }
+        .message { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); }
+        .success { border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.12); color: var(--text); }
+        .error { border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.12); color: var(--text); }
+        .info { border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.12); color: var(--text); }
+    </style>
+    </head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="title">
+                <h1>Galactic Shuttle Booking</h1>
+                <span class="badge" id="seatsBadge">Seats: <strong id="seatsText">—</strong></span>
+            </div>
+            <p class="muted">Reserve your passage to Planet Cyber before the gate closes.</p>
+        </div>
+        <div class="content">
+            <div class="row">
+                <div class="section">
+                    <h2>Commander Details</h2>
+                    <form id="bookForm" class="stack">
+                        <label>
+                            Your Commander Name
+                            <input type="text" id="user" name="user" placeholder="e.g., NovaRider" required>
+                        </label>
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn" type="submit">Book Seat</button>
+                            <button class="btn secondary" type="button" id="cashbackBtn">Check Cashback</button>
+                        </div>
+                    </form>
+                    <div id="result" class="messages"></div>
+                </div>
+                <div class="section">
+                    <h2>Availability</h2>
+                    <div class="counter">
+                        <span class="bubble" id="availBubble">Available: —</span>
+                        <span class="bubble" id="totalBubble">Total: —</span>
+                    </div>
+                    <div id="flagResult" class="messages"></div>
+                    <div id="cashbackResult" class="messages"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function refreshSeats() {
+        fetch('/seats')
+            .then(r => r.json())
+            .then(data => {
+                const avail = data.available;
+                const total = data.total;
+                document.getElementById('seatsText').textContent = `${avail}/${total}`;
+                document.getElementById('availBubble').textContent = `Available: ${avail}`;
+                document.getElementById('totalBubble').textContent = `Total: ${total}`;
+            })
+            .catch(() => {
+                document.getElementById('seatsText').textContent = 'N/A';
+            });
+    }
+
+    document.addEventListener('DOMContentLoaded', refreshSeats);
+
+    document.getElementById('bookForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var user = document.getElementById('user').value;
+        fetch('/acquire?user=' + encodeURIComponent(user))
+            .then(r => r.json())
+            .then(data => {
+                var resultDiv = document.getElementById('result');
+                if (data.status === 'ok') {
+                    resultDiv.innerHTML = 
+                        '<p class="message success">Seat booked successfully!</p>' +
+                        '<p class="message"><strong>Ticket ID:</strong> ' + data.ticket + '</p>';
+                } else if (data.status === 'sold_out') {
+                    resultDiv.innerHTML = '<p class="message error">All seats are sold out!</p>';
+                } else {
+                    resultDiv.innerHTML = '<p class="message error">Error: ' + data.status + '</p>';
+                }
+                refreshSeats();
+            });
+    });
+
+    document.getElementById('cashbackBtn').addEventListener('click', function() {
+        var user = document.getElementById('user').value;
+        if (!user) {
+            alert('Please enter your Commander name first.');
+            return;
+        }
+        fetch('/cashback?user=' + encodeURIComponent(user))
+            .then(r => r.json())
+            .then(data => {
+                var cbDiv = document.getElementById('cashbackResult');
+                if (data.eligible) {
+                    cbDiv.innerHTML = 
+                        '<p class="message success">Cashback eligible!</p>' +
+                        '<p class="message">You have ' + data.tickets + ' ticket(s). Cashback Rate: <strong>' + (data.cashbackRate * 100) + '%</strong></p>';
+                } else {
+                    cbDiv.innerHTML = 
+                        '<p class="message info">No cashback yet.</p>' +
+                        '<p class="message">You currently have ' + data.tickets + ' ticket(s). Earn 50% cashback at 4 tickets.</p>';
+                }
+            });
+    });
+    </script>
+</body>
+</html>
